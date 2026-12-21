@@ -1,0 +1,143 @@
+{
+  "inspect_poster": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "Affiches", "text": "Des affiches collées les unes sur les autres. Les plus récentes portent le sceau de la garnison et un dessin de flammes.", "next": "b" },
+      "b": { "speaker": "heroine", "text": "Couvre-feu à la tombée de la nuit. Interdiction d'approcher du quartier nord… Le crieur l'a répété toute la matinée." }
+    }
+  },
+  "inspect_noticeboard": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "Panneau", "text": "Des avis de recherche griffonnés à la hâte : des familles séparées pendant les bombardements laissent ici des messages et des dessins.", "next": "b" },
+      "b": { "speaker": "heroine", "text": "Il y en a de plus en plus chaque jour." }
+    }
+  },
+  "inspect_forbidden": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "Panneau", "text": "Un panneau rouge et une corde tendue entre deux poteaux. Au-delà, les maisons effondrées fument encore.", "next": "b" },
+      "b": { "speaker": "heroine", "text": "Des gens vivaient là, hier encore." }
+    }
+  },
+  "inspect_monument": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "Monument", "text": "Un monument ancien, plus vieux que les maisons qui l'entourent. Ses gravures sont usées par le temps.", "next": "b" },
+      "b": { "speaker": "heroine", "text": "Personne ne semble plus savoir ce qu'elles racontent." }
+    }
+  },
+  "inspect_crystal_crate": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "Caisse scellée", "text": "Une caisse cerclée de fer, scellée par la garnison. Une faible lueur rouge filtre entre les planches.", "next": "b" },
+      "b": { "speaker": "heroine", "text": "Les soldats ont interdit qu'on s'en approche. Mieux vaut ne pas y toucher." }
+    }
+  },
+  "inspect_well": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "Puits", "text": "L'eau est basse, mais elle est encore fraîche. Une file d'attente se forme ici chaque matin depuis que les fontaines du nord se sont tues." }
+    }
+  },
+  "inspect_kiln": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "Four", "text": "Le four du potier est encore chaud. Malgré les tirs, l'atelier n'a pas fermé un seul jour." }
+    }
+  },
+  "potter_intro": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "Entre, entre. Attention aux éclats, une explosion a fait trembler mes étagères cette nuit.", "setFlags": ["talked_potter"], "next": "menu" },
+      "menu": {
+        "speaker": "@npc",
+        "text": "Tu viens de la part de ta famille ?",
+        "choices": [
+          { "text": "Vous continuez à travailler ?", "next": "work" },
+          { "text": "Qui achète encore des poteries ?", "next": "buyers" },
+          { "text": "Je dois y aller.", "next": "bye" }
+        ]
+      },
+      "work": { "speaker": "@npc", "text": "Il faut bien. Si les mains s'arrêtent, la peur prend toute la place. Et les jarres servent à garder l'eau.", "next": "menu" },
+      "buyers": { "speaker": "@npc", "text": "Les soldats, pour leurs réserves. Les réfugiés, quand ils peuvent. Je fais crédit à beaucoup de monde, ces temps-ci.", "next": "menu" },
+      "bye": { "speaker": "@npc", "text": "Salue tes parents. Et rentre par la rue du marché, elle est plus sûre." }
+    }
+  },
+  "potter_again": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "Encore toi ? Tu n'as rien cassé, au moins ?" }
+    }
+  },
+  "role_merchant": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "Les caravanes n'arrivent presque plus. Ce que tu vois sur mon étal, c'est tout ce qu'il me reste.", "next": "b" },
+      "b": { "speaker": "@npc", "text": "Mais tant qu'il y a des clients, j'ouvre. Ce n'est pas la guerre qui me fera fermer boutique." }
+    }
+  },
+  "role_artisan": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "La garnison réclame tout ce qu'on fabrique : des cordes, des toiles, des jarres. On travaille du lever au coucher." }
+    }
+  },
+  "role_civilian": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "Tu as entendu les tirs, cette nuit ? Ils se rapprochent. Ma sœur dit qu'il faudrait partir vers le sud…", "next": "b" },
+      "b": { "speaker": "@npc", "text": "Mais partir où ? Toute notre vie est ici." }
+    }
+  },
+  "role_child": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "Quand ça gronde, je compte jusqu'à dix. Si je finis avant que ça s'arrête, c'est que c'est loin !" }
+    }
+  },
+  "role_elder": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "J'ai vu bien des saisons dans ce quartier. Les murs ont tenu jusqu'ici, ils tiendront encore.", "next": "b" },
+      "b": { "speaker": "@npc", "text": "Ce sont les gens qui m'inquiètent. Ils ne rient plus, sur la place." }
+    }
+  },
+  "role_soldier": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "Circule. Et si tu entends les sifflements, mets-toi à l'abri contre un mur, pas au milieu de la rue." }
+    }
+  },
+  "role_guard": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "Tu peux passer, mais ne traîne pas près du dépôt. Et ne touche à rien, c'est compris ?" }
+    }
+  },
+  "role_refugee": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "Notre maison était près du rempart nord. Il n'en reste rien.", "next": "b" },
+      "b": { "speaker": "@npc", "text": "Les gens d'ici nous ont donné une couverture et un peu de pain. On attend… on ne sait pas trop quoi." }
+    }
+  },
+  "role_porter": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "Pousse-toi, petite, c'est lourd ! Ça part à l'infirmerie, ça ne peut pas attendre." }
+    }
+  },
+  "role_wounded": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "Ce n'est rien, juste des éclats de pierre. Les soignants ont plus grave à faire que moi." }
+    }
+  },
+  "role_healer": {
+    "start": "a",
+    "nodes": {
+      "a": { "speaker": "@npc", "text": "On manque de linge propre et d'eau chaude. Si ta famille peut donner quelque chose, l'infirmerie en a besoin." }
+    }
+  }
+}

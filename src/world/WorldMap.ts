@@ -7,6 +7,27 @@ import { GROUND_VARIANTS, groundTileIndex, type GroundTileset } from '../art/gro
 import type { CollisionSystem } from '../systems/CollisionSystem';
 import type { DepthSystem } from '../systems/DepthSystem';
 import type { GridRect, MapDefinition, ObjectTypeDefinition } from './types';
+import { FxKeys } from '../art/fxArtV2';
+import { ElevationMap } from './ElevationMap';
+import type { VisibilityCuller } from '../systems/VisibilityCuller';
+
+/** Lumière vacillante posée par un objet (lanterne, brasero, incendie). */
+export interface WorldLight {
+  image: Phaser.GameObjects.Image;
+  baseAlpha: number;
+  baseScale: number;
+  phase: number;
+  /** Intensité du vacillement (0 = stable). */
+  flicker: number;
+}
+
+/** Objet qui ondule au vent (linge, tentures, fanions). */
+export interface SwayingObject {
+  image: Phaser.GameObjects.Image;
+  baseX: number;
+  amount: number;
+  phase: number;
+}
 
 export interface WorldBounds {
   left: number;
@@ -24,6 +45,13 @@ export interface WorldBounds {
  */
 export class WorldMap {
   readonly bounds: WorldBounds;
+  readonly elevation: ElevationMap;
+  readonly lights: WorldLight[] = [];
+  readonly swaying: SwayingObject[] = [];
+  /** Points d'où monte de la fumée (incendies, fours), en tuiles. */
+  readonly smokeSources: { x: number; y: number; z: number; heavy: boolean }[] = [];
+  /** Incendies (pour les braises et le son), en tuiles. */
+  readonly fires: { x: number; y: number }[] = [];
   private readonly scratch: Vec2 = { x: 0, y: 0 };
 
   constructor(
@@ -33,6 +61,7 @@ export class WorldMap {
     private readonly tileset: GroundTileset
   ) {
     const { width, height } = definition;
+    this.elevation = new ElevationMap(definition.elevations ?? []);
     this.bounds = {
       left: -height * (TILE_W / 2),
       top: 0,
@@ -41,9 +70,15 @@ export class WorldMap {
     };
   }
 
-  build(collisions: CollisionSystem, depth: DepthSystem): void {
+  build(collisions: CollisionSystem, depth: DepthSystem, culler?: VisibilityCuller): void {
     this.buildGround();
-    this.buildObjects(collisions, depth);
+    this.buildObjects(collisions, depth, culler);
+    for (const box of this.elevation.edgeBoxes()) {
+      collisions.addBox(box[0], box[1], box[2], box[3]);
+    }
+    for (const point of this.definition.smoke) {
+      this.smokeSources.push({ x: point.x, y: point.y, z: 30, heavy: true });
+    }
     const [wx, wy, ww, wh] = this.definition.walkable;
     collisions.setBounds(wx, wy, wx + ww, wy + wh);
   }
@@ -139,7 +174,7 @@ export class WorldMap {
     }
   }
 
-  private buildObjects(collisions: CollisionSystem, depth: DepthSystem): void {
+  private buildObjects(collisions: CollisionSystem, depth: DepthSystem, culler?: VisibilityCuller): void {
     for (const placement of this.definition.objects) {
       const type = this.catalog[placement.type];
       const art = ArtRegistry.getObject(placement.type);
@@ -148,21 +183,33 @@ export class WorldMap {
         continue;
       }
       const [fw, fh] = type.footprint;
+      const z = placement.z ?? 0;
       const anchor = gridToWorld(placement.x, placement.y, this.scratch);
-      const image = this.scene.add.image(anchor.x, anchor.y, art.textureKey).setOrigin(art.originX, art.originY);
+      const image = this.scene.add.image(anchor.x, anchor.y - z, art.textureKey);
+      if (placement.flip) {
+        // Symétrie horizontale : le coin supérieur de l'emprise passe de l'autre côté de l'image.
+        image.setFlipX(true).setOrigin(1 - art.originX, art.originY);
+      } else {
+        image.setOrigin(art.originX, art.originY);
+      }
 
+      const overhead = type.kind === 'overhead';
       const base: GridRect = type.base ?? [0, 0, fw, fh];
       const minX = placement.x + base[0];
       const minY = placement.y + base[1];
       const maxX = minX + base[2];
       const maxY = minY + base[3];
+      let sortDepth: number;
 
       if (type.kind === 'decal') {
-        image.setDepth(DepthLayers.GroundDecal + minX + minY);
+        sortDepth = DepthLayers.GroundDecal + minX + minY;
+        image.setDepth(sortDepth);
       } else {
-        const sortDepth = (minX + maxX) / 2 + (minY + maxY) / 2;
+        // Les éléments en hauteur (auvents, arches, linge) passent au-dessus de tout ce qui est dessous.
+        sortDepth = overhead ? maxX + maxY - 0.5 : (minX + maxX) / 2 + (minY + maxY) / 2;
         image.setDepth(sortDepth);
         const bounds = image.getBounds();
+        const fades = type.fade ?? (type.kind === 'building' || base[2] * base[3] < 0.2);
         depth.add({
           minX,
           minY,
@@ -173,14 +220,61 @@ export class WorldMap {
           top: bounds.top,
           right: bounds.right,
           bottom: bounds.bottom,
-          fadeTarget: type.kind === 'building' || base[2] * base[3] < 0.2 ? image : undefined
+          fadeTarget: fades ? image : undefined
         });
       }
+      culler?.add(image);
 
       const collisionRects = type.collision ?? [base];
       for (const rect of collisionRects) {
         collisions.addBox(placement.x + rect[0], placement.y + rect[1], placement.x + rect[0] + rect[2], placement.y + rect[1] + rect[3]);
       }
+
+      this.addObjectEffects(type, placement.x, placement.y, z, sortDepth, image, culler);
+    }
+  }
+
+  /** Lumières, flammes, fumée et ondulation déclarées dans le catalogue. */
+  private addObjectEffects(
+    type: ObjectTypeDefinition,
+    px: number,
+    py: number,
+    z: number,
+    sortDepth: number,
+    image: Phaser.GameObjects.Image,
+    culler?: VisibilityCuller
+  ): void {
+    const seed = hashString(`${px},${py}`);
+    for (const [gx, gy, height, radius, color] of type.lights ?? []) {
+      const p = gridToWorld(px + gx, py + gy, this.scratch);
+      const scale = (radius * 2) / 128;
+      const glow = this.scene.add
+        .image(p.x, p.y - z - height, FxKeys.glow)
+        .setBlendMode(Phaser.BlendModes.ADD)
+        .setTint(Phaser.Display.Color.HexStringToColor(color).color)
+        .setScale(scale, scale * 0.8)
+        .setAlpha(0.5)
+        .setDepth(DepthLayers.WorldOverlay - 20);
+      this.lights.push({ image: glow, baseAlpha: 0.5, baseScale: scale, phase: (seed % 1000) / 160 + gx, flicker: color === '#ff4030' ? 0.25 : 1 });
+      culler?.add(glow);
+    }
+    for (const [gx, gy, height, scale] of type.flames ?? []) {
+      const p = gridToWorld(px + gx, py + gy, this.scratch);
+      const flame = this.scene.add
+        .sprite(p.x, p.y - z - height, FxKeys.flame)
+        .setOrigin(0.5, 0.92)
+        .setScale(scale)
+        .setDepth(sortDepth + 0.02);
+      flame.play({ key: FxKeys.flame, startFrame: Math.floor((seed + gx * 7) % 6) });
+      flame.anims.timeScale = 0.8 + ((seed % 7) / 7) * 0.4;
+      culler?.add(flame);
+      this.fires.push({ x: px + gx, y: py + gy });
+    }
+    for (const [gx, gy, height] of type.smoke ?? []) {
+      this.smokeSources.push({ x: px + gx, y: py + gy, z: z + height, heavy: (type.flames?.length ?? 0) > 0 });
+    }
+    if (type.sway) {
+      this.swaying.push({ image, baseX: image.x, amount: type.sway, phase: (seed % 628) / 100 });
     }
   }
 }

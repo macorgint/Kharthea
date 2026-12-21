@@ -11,6 +11,13 @@ export interface ObjectArtEntry {
 import type { GroundTileset } from './groundArt';
 
 const objectEntries = new Map<string, ObjectArtEntry>();
+
+/** Paramètres de rendu d'un personnage généré. */
+export interface CharacterArtInfo {
+  textureScale: number;
+  mirror: boolean;
+}
+const characterInfo = new Map<string, CharacterArtInfo>();
 let groundTileset: GroundTileset | null = null;
 
 export const ArtRegistry = {
@@ -28,6 +35,12 @@ export const ArtRegistry = {
   },
   getObject(type: string): ObjectArtEntry | undefined {
     return objectEntries.get(type);
+  },
+  setCharacter(id: string, info: CharacterArtInfo): void {
+    characterInfo.set(id, info);
+  },
+  getCharacter(id: string): CharacterArtInfo {
+    return characterInfo.get(id) ?? { textureScale: 2, mirror: false };
   },
   objectTextureKey(type: string): string {
     return `obj-${type}`;

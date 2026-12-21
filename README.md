@@ -1,4 +1,4 @@
-# INFINIA MOBILE — Démo V1
+# INFINIA MOBILE — V2 « Karthéa, la ville en guerre »
 
 Action-RPG isométrique pour navigateur mobile (Safari iOS, Chrome Android), jouable aussi sur ordinateur.
 Univers d'INFINIA, époque de la Guerre du Cristal, région de départ : Karthéa.
@@ -8,12 +8,75 @@ provisoires et dessinés en code (aucune ressource externe téléchargée).
 
 ---
 
+## V2 — Karthéa, la ville en guerre
+
+La V2 remplace la petite carte de démonstration par un **quartier complet de Karthéa en guerre**, tout en
+gardant les fonctions de la V1 (déplacement isométrique, caméra, collisions, contrôles tactiles et clavier,
+dialogues, sauvegarde, menu de pause). Une sauvegarde V1 reprend au point de départ de la V2, avec sa
+progression (indicateurs de dialogue) conservée.
+
+**Le quartier (6 zones reliées, sans transition)**
+- **Rue des Marchands** : boutiques à auvents, étals, fanions et lanternes (point de départ).
+- **Place centrale** : monument ancien sur une plateforme surélevée (escaliers praticables), puits, familles réfugiées.
+- **Quartier résidentiel** : ruelles étroites, linge, cour avec terrasse, pergola, passages couverts ; plus au
+  sud-ouest, les **ruelles des artisans** (four du potier, enclume, métier à tisser, abri des réfugiés).
+- **Zone militaire** : caserne, dépôt, tentes, tour de guet, sacs de sable, poste de contrôle, caisse scellée.
+- **Quartier bombardé** : ruines, incendies, poutres, gravats ; le cœur du quartier est interdit (cordes,
+  panneaux, garde), on en explore seulement la bordure.
+- **Petit marché couvert** : quatre grands auvents, étals d'épices, de tissus, de poteries et de fruits.
+- Deux **intérieurs** : l'entrepôt devenu abri des réfugiés et la boutique du potier (bouton « Entrer »).
+
+**La vie et la guerre**
+- 57 habitants (marchands, artisans, civils, enfants, anciens, soldats, gardes, réfugiés, porteurs, blessés,
+  soignants) : itinéraires, flânerie, travail à l'étal, conversations à deux, enfants qui se suivent,
+  patrouilles en binôme. Chacun peut être abordé (« Parler ») et lance des répliques courtes en bulle.
+- Animaux (chiens, chats, poules, chèvre, âne) et un convoi de ravitaillement escorté.
+- Bombardements lointains réguliers : lueur à l'horizon, tremblement, détonation retardée ; de temps en temps
+  un impact plus proche dans le périmètre interdit (poussière, débris). Les habitants s'arrêtent, se tournent,
+  crient, les animaux détalent, le convoi s'immobilise.
+- Fumée poussée par le vent, flammes animées, braises, cendres qui tombent, lumières qui vacillent, linge et
+  fanions au vent, étalonnage chaud des couleurs, son d'ambiance synthétisé (vent, grondement, foule, feu,
+  détonations ; réglé par les volumes musique et effets).
+- Objets à examiner : affiches, panneau d'avis, panneau d'interdiction, monument, puits, four, caisse scellée.
+
+**Performance mobile** : objets hors écran masqués (`VisibilityCuller`), habitants mis à jour seulement près
+de l'héroïne, émetteurs de particules coupés hors écran, textures des habitants à résolution réduite avec
+symétrie des directions ouest, seuls les objets des cartes jouables générés au démarrage.
+
+**Fichiers V2 ajoutés**
+- `src/world/layouts/kartheaWar.ts` (plan du quartier, habitants), `src/world/layouts/interiors.ts`,
+  `src/world/MapBuilder.ts`, `src/world/ElevationMap.ts`, `src/world/catalogV2.ts`.
+- `src/art/nepharArchitecture.ts`, `src/art/propArtV2.ts`, `src/art/animalArt.ts`, `src/art/fxArtV2.ts`.
+- `src/entities/AmbientNpc.ts`, `Animal.ts`, `Convoy.ts`.
+- `src/systems/NpcDirector.ts`, `WarDirector.ts`, `AudioDirector.ts`, `BarkSystem.ts`, `VisibilityCuller.ts`.
+- `src/data/population.ts`, `src/data/barks.ts`, `src/data/dialogues/karthea-war.json`.
+- Outil : `gallery.html` + `src/dev/gallery.ts` (galerie de tous les décors, `npm run dev` puis `/gallery.html`).
+
+**Fichiers V1 modifiés** (fonctions conservées) : `WorldScene`, `UIScene`, `BootScene`, `MenuScene`,
+`WorldMap`, `GameData`, `types`, `EventBus`, `Character`, `TextureFactory`, `ArtRegistry`, `characterArt`,
+`groundArt`, `main.ts`. **Conservés tels quels** : carte, objets, personnages et dialogues JSON de la V1.
+
+**Décisions provisoires V2 (à valider par le créateur)**
+- Architecture de Karthéa : soubassement de pierre ancienne en remploi, étages enduits à la chaux, frises
+  peintes, motif « à degrés » sur linteaux, merlons et couronnements ; oriels et escaliers extérieurs.
+- Aucune écriture lisible dans le décor (alphabets non définis) : enseignes et affiches en signes abstraits.
+- Uniforme des soldats : rouge sombre et or de la V1 ; affiches « par ordre de la garnison ». Aucun ennemi
+  n'est montré ni nommé ; les tirs viennent du nord.
+- Une seule caisse « scellée » avec une faible lueur rouge au dépôt militaire ; aucun habitant n'a de pouvoir.
+- Le grand bâtiment à coupole de la place reprend le rôle du « sanctuaire » évoqué par le vieil artisan (V1).
+- Aucun nom ni maison pour l'héroïne et sa famille ; aucun symbole sur l'infirmerie.
+- Les lumières cyan « techno » de la V1 ne sont pas utilisées en V2.
+- Graphismes et sons **provisoires**, générés en code : aucune illustration finale n'est présente.
+
+---
+
 ## 1. Lancer le jeu dans GitHub Codespaces (iPad)
 
 ```bash
 # Récupérer cette version (si le dépôt est déjà ouvert dans Codespaces)
 git fetch origin
-git checkout claude/project-thread-tbm9sc
+git checkout claude/project-thread-trof87
+git pull
 
 # Installer et lancer
 npm install
