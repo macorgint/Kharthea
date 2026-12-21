@@ -1,9 +1,8 @@
 import Phaser from 'phaser';
-import { CHARACTER_TEXTURE_SCALE } from '../core/config';
 import { gridToWorld, type Vec2 } from '../core/iso';
 import type { Direction } from '../core/directions';
 import { ArtRegistry } from '../art/ArtRegistry';
-import { CHARACTER_FRAME } from '../art/characterArt';
+import { CHARACTER_FRAME, MIRROR_SOURCE } from '../art/characterArt';
 import type { DepthSystem } from '../systems/DepthSystem';
 
 /**
@@ -20,6 +19,9 @@ export class Character {
   protected moving = false;
   private readonly scratch: Vec2 = { x: 0, y: 0 };
   private readonly canWalk: boolean;
+  private readonly mirror: boolean;
+  /** Décalage vertical (pixels monde) : hauteur d'une terrasse sous les pieds. */
+  elevation = 0;
 
   constructor(
     protected readonly scene: Phaser.Scene,
@@ -33,7 +35,9 @@ export class Character {
     const textureKey = ArtRegistry.characterTextureKey(characterId);
     this.sprite = scene.add.sprite(0, 0, textureKey);
     this.sprite.setOrigin(CHARACTER_FRAME.footX / CHARACTER_FRAME.width, CHARACTER_FRAME.footY / CHARACTER_FRAME.height);
-    this.sprite.setScale(1 / CHARACTER_TEXTURE_SCALE);
+    const info = ArtRegistry.getCharacter(characterId);
+    this.mirror = info.mirror;
+    this.sprite.setScale(1 / info.textureScale);
     this.canWalk = scene.anims.exists(ArtRegistry.characterAnimationKey(characterId, 's', 'walk'));
     this.syncSprite();
     this.playAnimation();
@@ -62,6 +66,7 @@ export class Character {
   /** Met à jour la position affichée et la profondeur de tri. */
   syncSprite(depthSystem?: DepthSystem): void {
     const world = gridToWorld(this.position.x, this.position.y, this.scratch);
+    world.y -= this.elevation;
     this.sprite.setPosition(world.x, world.y);
     if (depthSystem) {
       const halfWidth = this.sprite.displayWidth * 0.3;
@@ -74,7 +79,9 @@ export class Character {
 
   protected playAnimation(): void {
     const animation = this.moving && this.canWalk ? 'walk' : 'idle';
-    const key = ArtRegistry.characterAnimationKey(this.characterId, this.facing, animation);
+    const source = this.mirror ? MIRROR_SOURCE[this.facing] : undefined;
+    this.sprite.setFlipX(source !== undefined);
+    const key = ArtRegistry.characterAnimationKey(this.characterId, source ?? this.facing, animation);
     if (this.sprite.anims.currentAnim?.key !== key) {
       // On conserve la progression de l'animation lors d'un simple changement de direction.
       const progress = this.sprite.anims.isPlaying ? this.sprite.anims.getProgress() : 0;

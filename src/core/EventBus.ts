@@ -29,6 +29,10 @@ export interface GameEventMap {
   'game-saved': { at: number; ok: boolean };
   /** Ouverture / fermeture du menu de pause. */
   'pause-changed': { paused: boolean };
+  /** V2 : lueur d'une explosion (intensité 0–1, position horizontale à l'écran 0–1, proche ou lointaine). */
+  'war-flash': { intensity: number; screenX: number; near: boolean };
+  /** V2 : ambiance de la carte (rues en guerre ou intérieur). */
+  'ambience-changed': { mode: 'war' | 'interior' };
 }
 
 type Listener<T> = (payload: T) => void;

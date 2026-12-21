@@ -4,6 +4,7 @@ import { eventBus, listenWhileActive } from '../core/EventBus';
 import { services } from '../core/services';
 import { Viewport } from '../core/Viewport';
 import { TextureKeys } from '../art/ArtRegistry';
+import { FxKeys } from '../art/fxArtV2';
 import { ActionButton } from '../ui/ActionButton';
 import { Button } from '../ui/Button';
 import { DialogBox } from '../ui/DialogBox';
@@ -32,6 +33,11 @@ export class UIScene extends Phaser.Scene {
   private fpsText!: Phaser.GameObjects.Text;
   private fpsTimer = 0;
   private paused = false;
+  /** V2 : étalonnage des couleurs, lueur d'incendie à l'horizon et éclairs des explosions. */
+  private grade!: Phaser.GameObjects.Rectangle;
+  private horizon!: Phaser.GameObjects.Image;
+  private flash!: Phaser.GameObjects.Image;
+  private ambience: 'war' | 'interior' = 'war';
 
   constructor() {
     super(SceneKeys.UI);
@@ -42,6 +48,17 @@ export class UIScene extends Phaser.Scene {
     this.input.addPointer(2);
 
     this.vignette = this.add.image(0, 0, TextureKeys.vignette).setOrigin(0).setAlpha(0.42).setDepth(0);
+    this.grade = this.add.rectangle(0, 0, 10, 10, 0xf2dcc0).setOrigin(0).setBlendMode(Phaser.BlendModes.MULTIPLY).setDepth(-3);
+    this.horizon = this.add
+      .image(0, 0, FxKeys.horizon)
+      .setOrigin(0)
+      .setFlipY(true)
+      .setTint(0xff6a28)
+      .setBlendMode(Phaser.BlendModes.ADD)
+      .setAlpha(0.16)
+      .setDepth(-2);
+    this.flash = this.add.image(0, 0, FxKeys.glow).setBlendMode(Phaser.BlendModes.ADD).setTint(0xffa860).setAlpha(0).setDepth(-1);
+    this.tweens.add({ targets: this.horizon, alpha: { from: 0.12, to: 0.22 }, duration: 3800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
 
     this.objectiveBg = this.add.graphics().setDepth(5);
     this.objectiveTitle = this.add.text(0, 0, 'OBJECTIF', { fontFamily: Fonts.ui, color: UiColors.goldText, fontStyle: 'bold' }).setDepth(6);
@@ -102,6 +119,8 @@ export class UIScene extends Phaser.Scene {
       this.pauseMenu.setStatus(message);
     });
     listenWhileActive(this, 'settings-changed', () => this.layout());
+    listenWhileActive(this, 'war-flash', (payload) => this.showWarFlash(payload.intensity, payload.screenX, payload.near));
+    listenWhileActive(this, 'ambience-changed', ({ mode }) => this.setAmbience(mode));
 
     this.setupKeyboard();
 
@@ -183,6 +202,31 @@ export class UIScene extends Phaser.Scene {
     }
   }
 
+  private setAmbience(mode: 'war' | 'interior'): void {
+    this.ambience = mode;
+    // Rues : lumière chaude et poussiéreuse. Intérieurs : pénombre ambrée.
+    this.grade.setFillStyle(mode === 'war' ? 0xf2dcc0 : 0xf0d6b4);
+    this.horizon.setVisible(mode === 'war');
+    this.vignette.setAlpha(mode === 'war' ? 0.42 : 0.5);
+  }
+
+  /** Lueur d'une explosion : un halo en haut de l'écran, côté de l'impact. */
+  private showWarFlash(intensity: number, screenX: number, near: boolean): void {
+    if (this.ambience !== 'war') return;
+    const { width, height } = this.scale;
+    this.flash.setPosition(screenX * width, near ? height * 0.2 : 0);
+    this.flash.setDisplaySize(width * (near ? 1.6 : 1.2), height * (near ? 1.2 : 0.7));
+    this.tweens.killTweensOf(this.flash);
+    this.flash.setAlpha(0);
+    this.tweens.chain({
+      targets: this.flash,
+      tweens: [
+        { alpha: Math.min(0.75, 0.2 + intensity * 0.55), duration: 80, ease: 'Quad.easeOut' },
+        { alpha: 0, duration: 900 + intensity * 900, ease: 'Sine.easeIn' }
+      ]
+    });
+  }
+
   private showAreaBanner(name: string): void {
     this.areaBanner.setText(name);
     this.tweens.killTweensOf(this.areaBanner);
@@ -238,6 +282,8 @@ export class UIScene extends Phaser.Scene {
     const insets = safeInsets(14);
 
     this.vignette.setDisplaySize(width, height);
+    this.grade.setSize(width, height);
+    this.horizon.setDisplaySize(width, height * 0.42);
 
     // Joystick : coin inférieur gauche ; zone d'activation sur la moitié gauche (sous l'objectif).
     const joyRadius = 62 * u * c;

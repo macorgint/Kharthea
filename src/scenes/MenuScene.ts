@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import type { Direction } from '../core/directions';
 import { Fonts, SceneKeys } from '../core/config';
 import { services } from '../core/services';
 import { Viewport } from '../core/Viewport';
@@ -9,7 +10,9 @@ import { SettingsPanel } from '../ui/SettingsPanel';
 import { safeInsets, uiUnit, UiColors } from '../ui/layout';
 
 export interface WorldSceneData {
-  mode: 'new' | 'continue';
+  mode: 'new' | 'continue' | 'travel';
+  /** V2 : passage d'une carte à l'autre (porte d'un intérieur). */
+  travel?: { map: string; x: number; y: number; facing: Direction };
 }
 
 /** Menu principal : logo, nouvelle partie, continuer, paramètres, sur fond de Karthéa en guerre. */

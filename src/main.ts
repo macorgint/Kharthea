@@ -71,3 +71,8 @@ document.addEventListener('touchmove', (event) => event.preventDefault(), { pass
 if (import.meta.env.DEV) {
   (window as unknown as { __infinia: Phaser.Game }).__infinia = game;
 }
+
+// Outil de mise au point (serveur de développement uniquement) : accès au jeu depuis la console.
+if (import.meta.env.DEV) {
+  (window as unknown as { __game: Phaser.Game }).__game = game;
+}
