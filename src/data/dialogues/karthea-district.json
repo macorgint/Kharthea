@@ -1,0 +1,128 @@
+{
+  "merchant_intro": {
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "speaker": "npc_spice_merchant",
+        "text": "Ah, te voilà ! Ta famille a encore ouvert la boutique ce matin ? Avec ce qui se passe au nord, peu de marchands osent encore lever leur rideau.",
+        "setFlags": ["talked_merchant"],
+        "next": "menu"
+      },
+      "menu": {
+        "speaker": "npc_spice_merchant",
+        "text": "Alors, qu'est-ce qui t'amène sur la place ?",
+        "choices": [
+          { "text": "Comment vont les affaires ?", "next": "business" },
+          { "text": "Que se passe-t-il au nord ?", "next": "north" },
+          { "text": "Je dois y aller.", "next": "bye" }
+        ]
+      },
+      "business": {
+        "speaker": "npc_spice_merchant",
+        "text": "Mal. Les caravanes n'arrivent presque plus depuis que la guerre s'est rapprochée. Le safran vaut bientôt plus cher que l'argent.",
+        "next": "menu"
+      },
+      "north": {
+        "speaker": "npc_spice_merchant",
+        "text": "Les gardes ont barricadé l'avenue. On raconte que les bombardements de cette nuit ont touché plusieurs maisons. Ne t'approche pas trop.",
+        "setFlags": ["heard_about_north"],
+        "next": "menu"
+      },
+      "bye": {
+        "speaker": "npc_spice_merchant",
+        "text": "Fais attention à toi. Et salue tes parents de ma part."
+      }
+    }
+  },
+  "merchant_again": {
+    "start": "again",
+    "nodes": {
+      "again": {
+        "speaker": "npc_spice_merchant",
+        "text": "Encore toi ? Rentre avant la nuit. Les sirènes ont sonné deux fois hier."
+      }
+    }
+  },
+  "guard_intro": {
+    "start": "halt",
+    "nodes": {
+      "halt": {
+        "speaker": "npc_guard",
+        "text": "Halte ! L'avenue du nord est fermée. Ordre du commandement de la ville.",
+        "setFlags": ["talked_guard"],
+        "choices": [
+          { "text": "Qu'est-il arrivé là-bas ?", "next": "what" },
+          { "text": "D'accord, je m'en vais.", "next": "leave" }
+        ]
+      },
+      "what": {
+        "speaker": "npc_guard",
+        "text": "Un bombardement, cette nuit. Il ne reste que des ruines et de la fumée. Rentre chez toi, ce n'est pas un endroit pour toi."
+      },
+      "leave": {
+        "speaker": "npc_guard",
+        "text": "Sage décision."
+      }
+    }
+  },
+  "guard_again": {
+    "start": "again",
+    "nodes": {
+      "again": {
+        "speaker": "npc_guard",
+        "text": "Je te l'ai déjà dit : personne ne passe."
+      }
+    }
+  },
+  "elder_intro": {
+    "start": "hello",
+    "nodes": {
+      "hello": {
+        "speaker": "npc_elder",
+        "text": "Le sanctuaire est fermé depuis le début des bombardements. Ces vieilles pierres en ont pourtant vu passer, des guerres…",
+        "setFlags": ["talked_elder"],
+        "next": "more"
+      },
+      "more": {
+        "speaker": "npc_elder",
+        "text": "Toi, tu es la fille des marchands du bas de la rue, n'est-ce pas ? Tu as l'air préoccupée.",
+        "choices": [
+          { "text": "Je n'ai pas bien dormi.", "next": "sleep" },
+          { "text": "Tout va bien, merci.", "next": "fine" }
+        ]
+      },
+      "sleep": {
+        "speaker": "npc_elder",
+        "text": "Personne ne dort bien, ces temps-ci. Va, et garde l'œil ouvert."
+      },
+      "fine": {
+        "speaker": "npc_elder",
+        "text": "Tant mieux, tant mieux."
+      }
+    }
+  },
+  "elder_again": {
+    "start": "again",
+    "nodes": {
+      "again": {
+        "speaker": "npc_elder",
+        "text": "Le vent tourne… On dirait qu'il porte des murmures, ce soir."
+      }
+    }
+  },
+  "voice_whisper_1": {
+    "start": "whisper",
+    "nodes": {
+      "whisper": {
+        "speaker": "???",
+        "text": "… … …",
+        "setFlags": ["heard_voice_1"],
+        "next": "reaction"
+      },
+      "reaction": {
+        "speaker": "heroine",
+        "text": "Qui est là ? … Personne. Pourtant, j'ai entendu quelqu'un m'appeler."
+      }
+    }
+  }
+}

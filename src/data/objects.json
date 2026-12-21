@@ -1,0 +1,203 @@
+{
+  "family_shop": {
+    "kind": "building",
+    "footprint": [4, 3],
+    "art": { "painter": "building", "height": 118, "wall": "#e2c79a", "trim": "#cdb48c", "roof": "flat", "roofColor": "#b99a72", "door": "left", "awning": ["#2f6f73", "#efe0b9"] }
+  },
+  "house_small": {
+    "kind": "building",
+    "footprint": [3, 3],
+    "art": { "painter": "building", "height": 104, "wall": "#e8d3ad", "trim": "#c9ae84", "roof": "pitched", "roofColor": "#b5563a", "door": "left" }
+  },
+  "house_flat": {
+    "kind": "building",
+    "footprint": [3, 2],
+    "art": { "painter": "building", "height": 96, "wall": "#d9b07a", "trim": "#c09764", "roof": "flat", "roofColor": "#a98a62", "door": "right" }
+  },
+  "house_tall": {
+    "kind": "building",
+    "footprint": [3, 3],
+    "art": { "painter": "building", "height": 168, "wall": "#efe0c2", "trim": "#cdb68e", "roof": "flat", "roofColor": "#b09370", "door": "left", "banner": "#7a1f2b" }
+  },
+  "house_blue": {
+    "kind": "building",
+    "footprint": [2, 3],
+    "art": { "painter": "building", "height": 110, "wall": "#b9c9cc", "trim": "#e6dcc6", "roof": "pitched", "roofColor": "#a2513a", "door": "right" }
+  },
+  "shop_spices": {
+    "kind": "building",
+    "footprint": [3, 3],
+    "art": { "painter": "building", "height": 112, "wall": "#e4b98a", "trim": "#c79c6c", "roof": "flat", "roofColor": "#a7835c", "door": "right", "awning": ["#b8432f", "#f0d9a8"] }
+  },
+  "shop_cloth": {
+    "kind": "building",
+    "footprint": [3, 2],
+    "art": { "painter": "building", "height": 106, "wall": "#ecd9b6", "trim": "#c9ae84", "roof": "pitched", "roofColor": "#9c4a32", "door": "left", "awning": ["#5b3a8c", "#efe0b9"] }
+  },
+  "sanctuary": {
+    "kind": "building",
+    "footprint": [5, 4],
+    "base": [0, 0, 5, 4.45],
+    "collision": [[0, 0, 5, 4.45]],
+    "art": { "painter": "building", "height": 150, "wall": "#efe6d2", "trim": "#e2d4b4", "roof": "dome", "roofColor": "#3f8f8a", "columns": true, "tech": true, "door": "right" }
+  },
+  "relay_tower": {
+    "kind": "building",
+    "footprint": [2, 2],
+    "art": { "painter": "building", "height": 210, "wall": "#cfc4b0", "trim": "#9fa3a8", "roof": "dome", "roofColor": "#5d6b7a", "tech": true }
+  },
+  "house_damaged": {
+    "kind": "building",
+    "footprint": [3, 3],
+    "art": { "painter": "building", "height": 120, "wall": "#d8c39c", "trim": "#bba27a", "roof": "flat", "roofColor": "#8f7658", "door": "left", "damaged": true }
+  },
+  "hall_damaged": {
+    "kind": "building",
+    "footprint": [4, 3],
+    "base": [0, 0, 4, 3.45],
+    "collision": [[0, 0, 4, 3.45]],
+    "art": { "painter": "building", "height": 140, "wall": "#e3d6bc", "trim": "#d1c2a2", "roof": "flat", "roofColor": "#9c8a6c", "columns": true, "damaged": true }
+  },
+  "rampart_x": {
+    "kind": "building",
+    "footprint": [2, 1],
+    "art": { "painter": "rampart", "color": "#b49a74" }
+  },
+  "rampart_y": {
+    "kind": "building",
+    "footprint": [1, 2],
+    "art": { "painter": "rampart", "color": "#b49a74" }
+  },
+  "lowwall_x": {
+    "kind": "prop",
+    "footprint": [1, 1],
+    "base": [0, 0.3, 1, 0.4],
+    "art": { "painter": "lowwall", "color": "#a8916e" }
+  },
+  "lowwall_y": {
+    "kind": "prop",
+    "footprint": [1, 1],
+    "base": [0.3, 0, 0.4, 1],
+    "art": { "painter": "lowwall", "color": "#a8916e" }
+  },
+  "cypress": {
+    "kind": "prop",
+    "footprint": [1, 1],
+    "base": [0.32, 0.32, 0.36, 0.36],
+    "art": { "painter": "cypress" }
+  },
+  "olive": {
+    "kind": "prop",
+    "footprint": [1, 1],
+    "base": [0.32, 0.32, 0.36, 0.36],
+    "art": { "painter": "olive" }
+  },
+  "palm": {
+    "kind": "prop",
+    "footprint": [1, 1],
+    "base": [0.34, 0.34, 0.32, 0.32],
+    "art": { "painter": "palm" }
+  },
+  "crates": {
+    "kind": "prop",
+    "footprint": [1, 1],
+    "base": [0.15, 0.15, 0.75, 0.75],
+    "art": { "painter": "crate" }
+  },
+  "barrels": {
+    "kind": "prop",
+    "footprint": [1, 1],
+    "base": [0.2, 0.2, 0.65, 0.65],
+    "art": { "painter": "barrel" }
+  },
+  "sandbags_x": {
+    "kind": "prop",
+    "footprint": [2, 1],
+    "base": [0, 0.25, 2, 0.55],
+    "art": { "painter": "sandbags" }
+  },
+  "sandbags_y": {
+    "kind": "prop",
+    "footprint": [1, 2],
+    "base": [0.25, 0, 0.55, 2],
+    "art": { "painter": "sandbags" }
+  },
+  "barricade_x": {
+    "kind": "prop",
+    "footprint": [2, 1],
+    "base": [0, 0.3, 2, 0.4],
+    "art": { "painter": "barricade" }
+  },
+  "barricade_y": {
+    "kind": "prop",
+    "footprint": [1, 2],
+    "base": [0.3, 0, 0.4, 2],
+    "art": { "painter": "barricade" }
+  },
+  "rubble": {
+    "kind": "prop",
+    "footprint": [1, 1],
+    "base": [0.15, 0.15, 0.7, 0.7],
+    "art": { "painter": "rubble" }
+  },
+  "stall_red": {
+    "kind": "prop",
+    "footprint": [2, 1],
+    "base": [0.1, 0.15, 1.8, 0.7],
+    "art": { "painter": "stall", "color": "#b8432f", "accent": "#f0d9a8" }
+  },
+  "stall_teal": {
+    "kind": "prop",
+    "footprint": [2, 1],
+    "base": [0.1, 0.15, 1.8, 0.7],
+    "art": { "painter": "stall", "color": "#2f6f73", "accent": "#efe0b9" }
+  },
+  "fountain": {
+    "kind": "prop",
+    "footprint": [2, 2],
+    "base": [0.2, 0.2, 1.6, 1.6],
+    "art": { "painter": "fountain" }
+  },
+  "lamp": {
+    "kind": "prop",
+    "footprint": [1, 1],
+    "base": [0.4, 0.4, 0.2, 0.2],
+    "art": { "painter": "lamp", "color": "#5ff2ff" }
+  },
+  "cart_burnt": {
+    "kind": "prop",
+    "footprint": [2, 1],
+    "base": [0.15, 0.2, 1.7, 0.6],
+    "art": { "painter": "cart" }
+  },
+  "statue_broken": {
+    "kind": "prop",
+    "footprint": [1, 1],
+    "base": [0.15, 0.15, 0.7, 0.7],
+    "art": { "painter": "statue" }
+  },
+  "planter": {
+    "kind": "prop",
+    "footprint": [1, 1],
+    "base": [0.25, 0.25, 0.5, 0.5],
+    "art": { "painter": "planter", "color": "#e8607a" }
+  },
+  "banner_pole": {
+    "kind": "prop",
+    "footprint": [1, 1],
+    "base": [0.42, 0.42, 0.16, 0.16],
+    "art": { "painter": "banner", "color": "#7a1f2b" }
+  },
+  "crater": {
+    "kind": "decal",
+    "footprint": [2, 2],
+    "collision": [],
+    "art": { "painter": "crater" }
+  },
+  "debris": {
+    "kind": "decal",
+    "footprint": [1, 1],
+    "collision": [],
+    "art": { "painter": "debris" }
+  }
+}
