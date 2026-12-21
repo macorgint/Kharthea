@@ -1,0 +1,20 @@
+{
+  "name": "infinia-mobile",
+  "private": true,
+  "version": "0.1.0",
+  "description": "INFINIA MOBILE — Action-RPG isométrique pour navigateur mobile (Phaser 4 + TypeScript + Vite)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "phaser": "4.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

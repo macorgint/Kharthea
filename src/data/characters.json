@@ -1,0 +1,71 @@
+{
+  "heroine": {
+    "displayName": "Héroïne",
+    "walk": true,
+    "palette": {
+      "skin": "#e9b98f",
+      "hair": "#3a2418",
+      "hairStyle": "braid",
+      "top": "#2f6f73",
+      "topAccent": "#e3a64b",
+      "bottom": "#5a3b2a",
+      "shoes": "#3b2416",
+      "satchel": true,
+      "scale": 0.95
+    }
+  },
+  "npc_spice_merchant": {
+    "displayName": "Marchande d'épices",
+    "walk": false,
+    "palette": {
+      "skin": "#c98e63",
+      "hair": "#1f1410",
+      "hairStyle": "bun",
+      "top": "#a8452e",
+      "topAccent": "#f0c46a",
+      "bottom": "#6b2f22",
+      "shoes": "#3a2216",
+      "headwear": "veil",
+      "headwearColor": "#d9a23f",
+      "longRobe": true,
+      "broad": true,
+      "scale": 1.02
+    }
+  },
+  "npc_guard": {
+    "displayName": "Garde de Karthéa",
+    "walk": false,
+    "palette": {
+      "skin": "#d7a27a",
+      "hair": "#2a1a12",
+      "hairStyle": "short",
+      "top": "#6e2f2f",
+      "topAccent": "#c9a24a",
+      "bottom": "#3a2f2a",
+      "shoes": "#2a1d16",
+      "headwear": "helmet",
+      "headwearColor": "#9aa1ab",
+      "cape": "#8c2a2a",
+      "spear": true,
+      "broad": true,
+      "scale": 1.1
+    }
+  },
+  "npc_elder": {
+    "displayName": "Vieil artisan",
+    "walk": false,
+    "palette": {
+      "skin": "#d9ae88",
+      "hair": "#d8d2c8",
+      "hairStyle": "short",
+      "top": "#7a6a4f",
+      "topAccent": "#4b6a3a",
+      "bottom": "#5a4a36",
+      "shoes": "#3a2a1c",
+      "headwear": "turban",
+      "headwearColor": "#e6dcc6",
+      "longRobe": true,
+      "scale": 0.98
+    }
+  }
+}
